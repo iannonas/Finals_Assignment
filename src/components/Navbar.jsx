@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useTheme } from '../context/ThemeContext'
 
 const navItems = [
   { to: '/', label: 'Home', end: true },
@@ -7,10 +8,29 @@ const navItems = [
 ]
 
 function Navbar() {
+  const { activeTheme, setActiveTheme, themes } = useTheme()
+
   return (
     <header className="navbar-wrapper">
       <nav className="navbar">
         <h1 className="site-brand">Ian Corpuz Portfolio</h1>
+        <div className="nav-controls">
+          <label className="theme-picker-label" htmlFor="theme-picker">
+            Theme
+          </label>
+          <select
+            id="theme-picker"
+            className="theme-picker"
+            value={activeTheme}
+            onChange={(event) => setActiveTheme(event.target.value)}
+          >
+            {Object.entries(themes).map(([themeKey, themeName]) => (
+              <option key={themeKey} value={themeKey}>
+                {themeName}
+              </option>
+            ))}
+          </select>
+        </div>
         <div className="nav-links">
           {navItems.map((item) => (
             <NavLink
